@@ -1,0 +1,323 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN TOKENS — Light Iridescent Theme
+   ============================================================ */
+
+@theme {
+  /* --- Base & Surface --- */
+  --color-base: #FAFBFF;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F8F9FF;
+  --color-surface-sunken: #F0F0FA;
+
+  /* --- Text --- */
+  --color-text-primary: #1A1A2E;
+  --color-text-secondary: #64648C;
+  --color-text-muted: #9898B8;
+  --color-text-inverse: #FFFFFF;
+
+  /* --- Iridescent Palette --- */
+  --color-iris-violet: #A78BFA;
+  --color-iris-cyan: #67E8F9;
+  --color-iris-pink: #F0ABFC;
+  --color-iris-blue: #818CF8;
+  --color-iris-teal: #5EEAD4;
+
+  /* --- Interactive --- */
+  --color-interactive: #818CF8;
+  --color-interactive-hover: #6366F1;
+  --color-interactive-active: #4F46E5;
+
+  /* --- Semantic --- */
+  --color-success: #34D399;
+  --color-warning: #FBBF24;
+  --color-error: #FB7185;
+  --color-info: #67E8F9;
+
+  /* --- Borders --- */
+  --color-border: #E2E2F0;
+  --color-border-subtle: #EDEDF5;
+  --color-border-iridescent: #C4B5FD;
+
+  /* --- Shadows --- */
+  --shadow-soft: 0 2px 8px -2px rgba(26, 26, 46, 0.06), 0 4px 16px -4px rgba(26, 26, 46, 0.08);
+  --shadow-medium: 0 4px 12px -2px rgba(26, 26, 46, 0.08), 0 8px 24px -4px rgba(26, 26, 46, 0.12);
+  --shadow-elevated: 0 8px 24px -4px rgba(26, 26, 46, 0.1), 0 16px 48px -8px rgba(26, 26, 46, 0.15);
+  --shadow-glow-iris: 0 0 24px -4px rgba(167, 139, 250, 0.3), 0 0 48px -8px rgba(129, 140, 248, 0.2);
+
+  /* --- Typography --- */
+  --font-display: 'Bricolage Grotesque', ui-serif, Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-accent: 'Noto Serif', ui-serif, Georgia, serif;
+
+  /* --- Spacing Scale --- */
+  --spacing-section: 8rem;
+  --spacing-section-sm: 5rem;
+
+  /* --- Layout --- */
+  --max-width-content: 1200px;
+  --max-width-narrow: 800px;
+  --max-width-wide: 1440px;
+
+  /* --- Radius --- */
+  --radius-glass: 24px;
+  --radius-card: 20px;
+  --radius-button: 14px;
+  --radius-pill: 999px;
+
+  /* --- Transitions --- */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+html {
+  background-color: var(--color-base);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Iridescent gradient background (animated) */
+.bg-iridescent {
+  background: linear-gradient(
+    135deg,
+    var(--color-iris-violet),
+    var(--color-iris-cyan),
+    var(--color-iris-pink),
+    var(--color-iris-blue)
+  );
+  background-size: 300% 300%;
+  animation: iridescent-shift 8s ease infinite;
+}
+
+/* Iridescent gradient text */
+.text-iridescent {
+  background: linear-gradient(
+    135deg,
+    var(--color-iris-violet),
+    var(--color-iris-cyan),
+    var(--color-iris-pink)
+  );
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  animation: iridescent-shift 6s ease infinite;
+}
+
+/* Ensure text-iridescent works inside GSAP SplitText wrappers */
+div > .text-iridescent,
+span > .text-iridescent,
+.text-iridescent > div,
+.text-iridescent > span {
+  background: inherit;
+  background-size: inherit;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient mesh background for sections behind glass */
+.bg-mesh {
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(167, 139, 250, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(103, 232, 249, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, rgba(240, 171, 252, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 40% 30%, rgba(94, 234, 212, 0.08) 0%, transparent 50%),
+    var(--color-base);
+}
+
+/* Dense mesh for hero sections */
+.bg-mesh-dense {
+  background:
+    radial-gradient(ellipse at 15% 40%, rgba(167, 139, 250, 0.25) 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 15%, rgba(103, 232, 249, 0.2) 0%, transparent 45%),
+    radial-gradient(ellipse at 55% 85%, rgba(240, 171, 252, 0.18) 0%, transparent 45%),
+    radial-gradient(ellipse at 35% 25%, rgba(94, 234, 212, 0.12) 0%, transparent 45%),
+    radial-gradient(ellipse at 70% 55%, rgba(129, 140, 248, 0.1) 0%, transparent 40%),
+    var(--color-base);
+}
+
+/* Glass-compatible border */
+.border-glass {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   GLASS EFFECT — Backdrop Blur + Noise
+   ============================================================ */
+
+/* Base glass panel — frosted translucent surface */
+.glass {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 2px 8px -2px rgba(26, 26, 46, 0.06),
+    0 4px 16px -4px rgba(26, 26, 46, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle noise overlay on glass — adds texture */
+.glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+/* Ensure children sit above the noise layer */
+.glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Elevated glass — more prominent for hero cards, modals */
+.glass-elevated {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 4px 12px -2px rgba(26, 26, 46, 0.08),
+    0 8px 24px -4px rgba(26, 26, 46, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-elevated::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.glass-elevated > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle glass — lighter effect for nav, pills, badges */
+.glass-subtle {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 1px 4px -1px rgba(26, 26, 46, 0.04),
+    0 2px 8px -2px rgba(26, 26, 46, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-subtle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.glass-subtle > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Interactive glass hover — add to glass elements that are clickable */
+.glass-interactive {
+  transition: all var(--duration-normal) var(--ease-spring);
+}
+
+.glass-interactive:hover {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow:
+    0 4px 12px -2px rgba(26, 26, 46, 0.08),
+    0 8px 24px -4px rgba(26, 26, 46, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.glass-interactive:active {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Iridescent border glass — for accent cards/buttons */
+.glass-iris {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(167, 139, 250, 0.2);
+  box-shadow:
+    0 2px 8px -2px rgba(26, 26, 46, 0.06),
+    0 4px 16px -4px rgba(26, 26, 46, 0.08),
+    0 0 0 1px rgba(129, 140, 248, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-iris::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.glass-iris > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes iridescent-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}

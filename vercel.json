@@ -1,0 +1,8 @@
+{
+  "buildCommand": "",
+  "outputDirectory": ".output/public",
+  "framework": null,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/200.html" }
+  ]
+}
